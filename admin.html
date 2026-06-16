@@ -6,68 +6,37 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
-    <title>Painel do Administrador - EBI 2026</title>
+    <title>Painel Admin - Levantamento Cartelas EBI</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <div class="card" style="max-width: 1000px; margin: 40px auto;">
-        <h2>Visão Master: Controle de Distribuição</h2>
+        <h2>Visão Master: Levantamento de Cartelas</h2>
         
         <div class="kpi-container">
             <div class="kpi-card">
-                Total de Livros Designados
+                Total de Cartelas Pedidas
                 <strong id="kpi-total">0</strong>
             </div>
             <div class="kpi-card">
-                Última Movimentação
+                Última Atualização
                 <strong id="kpi-ultima-acao">--:--</strong>
             </div>
         </div>
 
         <div class="info-box" style="background-color: #fff3cd; border-left-color: #ffc107; color: #856404;" id="box-pendentes">
-            <strong>Blocos Pendentes (0%):</strong> <span id="lista-pendentes">Aguardando dados...</span>
+            <strong>Blocos com registros:</strong> <span id="lista-pendentes">Aguardando dados...</span>
         </div>
-
-        <div style="margin-top: 30px;">
-            <h3>Progresso de Preenchimento por Bloco</h3>
-            <div style="overflow-x: auto;">
-                <table id="tabela-progresso" style="margin-bottom: 20px;">
-                    <thead>
-                        <tr>
-                            <th>Bloco</th>
-                            <th>Limite Total</th>
-                            <th>Já Designado</th>
-                            <th>Falta Designar</th>
-                            <th>Detalhes do Saldo (Falta)</th>
-                            <th>Progresso (%)</th>
-                        </tr>
-                    </thead>
-                    <tbody id="corpo-tabela-progresso">
-                        <tr>
-                            <td colspan="6" style="text-align: center; color: #666;">Calculando progresso...</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-        <hr>
 
         <div class="filter-bar" style="display: flex; gap: 15px; flex-wrap: wrap; align-items: flex-end; background: #f8f9fa; padding: 15px; border-radius: 8px; border: 1px solid #dee2e6; margin-bottom: 20px;">
             <div style="flex: 1; min-width: 200px;">
-                <label for="filtro-bloco" style="display: block; margin-bottom: 5px; font-weight: bold;">Filtrar Tabela (Bloco):</label>
+                <label for="filtro-bloco" style="display: block; margin-bottom: 5px; font-weight: bold;">Filtrar por Bloco:</label>
                 <select id="filtro-bloco" style="width: 100%;">
-                    <option value="TODOS">Visualizar Todos os Blocos</option>
+                    <option value="TODOS">Todos os Blocos</option>
                 </select>
             </div>
-            <div style="flex: 1; min-width: 200px;">
-                <label for="filtro-livro-export" style="display: block; margin-bottom: 5px; font-weight: bold;">Livro para Exportação:</label>
-                <select id="filtro-livro-export" style="width: 100%;">
-                    <option value="TODOS">Todos os Livros</option>
-                </select>
-            </div>
-            <button id="btn-exportar" style="width: auto; padding: 10px 25px; background-color: #28a745; height: 42px;">Exportar Relatório</button>
+            <button id="btn-exportar" style="width: auto; padding: 10px 25px; background-color: #28a745; height: 42px;">Exportar CSV</button>
         </div>
 
         <div style="overflow-x: auto;">
@@ -77,15 +46,14 @@
                         <th>Data/Hora</th>
                         <th>Bloco</th>
                         <th>Região</th>
-                        <th>Cenáculo</th>
-                        <th>Livros Designados</th>
+                        <th>Quantidade</th>
                         <th>Ações</th>
                     </tr>
                 </thead>
                 <tbody id="corpo-tabela">
                     <tr>
-                        <td colspan="6" style="text-align: center; color: #666;">
-                            Aguardando conexão com o banco de dados...
+                        <td colspan="5" style="text-align: center; color: #666;">
+                            Aguardando conexão...
                         </td>
                     </tr>
                 </tbody>
